@@ -1,0 +1,71 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --surface: #0a0908;
+  --surface-2: #14110d;
+  --surface-3: #221a0e;
+  --ink: #ffffff;
+  --muted: #cfc6b8;
+  --line: rgba(232, 179, 74, 0.28);
+  --accent: #e8b34a;
+  --accent-2: #ffd47a;
+  --gold: #e8b34a;
+  --success: #e8b34a;
+  --danger: #ff7b7b;
+  --safe-area-inset-top: env(safe-area-inset-top, 0px);
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --surface: #0a0908;
+    --surface-2: #14110d;
+    --surface-3: #221a0e;
+    --ink: #ffffff;
+    --muted: #d6ccbc;
+  }
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--surface); color: var(--ink); font-family: 'Manrope', system-ui, sans-serif; }
+.font-display { font-family: 'Space Grotesk', 'Manrope', system-ui, sans-serif; }
+::selection { background: var(--accent); color: #0a0908; }
+.text-balance { text-wrap: balance; }
+.gold-text { background: linear-gradient(100deg, #fff6d8 0%, #ffd47a 30%, #e8b34a 58%, #fff2c4 82%, #e8b34a 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.hero-title-glow { filter: drop-shadow(0 0 18px rgba(255, 212, 122, .38)); animation: hero-title-shine 7s ease-in-out infinite; }
+@keyframes hero-title-shine { 0%, 100% { filter: drop-shadow(0 0 12px rgba(255, 212, 122, .28)); } 50% { filter: drop-shadow(0 0 26px rgba(255, 212, 122, .48)); } }
+@keyframes hero-float { 0%, 100% { transform: translate3d(0, 0, 0) scale(1); opacity: .85; } 50% { transform: translate3d(14px, -12px, 0) scale(1.05); opacity: 1; } }
+@keyframes hero-glow-breathe { 0%, 100% { opacity: .55; transform: scale(1); } 50% { opacity: .85; transform: scale(1.06); } }
+.hero-float-slow { animation: hero-float 11s ease-in-out infinite; }
+.hero-float-slower { animation: hero-float 14s ease-in-out infinite reverse; }
+.hero-glow-pulse { animation: hero-glow-breathe 8s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { .hero-title-glow, .hero-float-slow, .hero-float-slower, .hero-glow-pulse { animation: none; } }
+.hero-grid {
+  background-image: linear-gradient(rgba(255,255,255,.045) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.045) 1px, transparent 1px);
+  background-size: 44px 44px;
+  mask-image: linear-gradient(to bottom, black 55%, transparent 100%);
+}
+.glow { box-shadow: 0 24px 80px rgba(232, 179, 74, .22), 0 0 0 1px rgba(232,179,74,.25) inset; }
+.card-hover { transition: transform .25s ease, border-color .25s ease, background .25s ease; }
+.card-hover:hover { transform: translateY(-4px); border-color: rgba(232,179,74,.55); }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { scrollbar-width: none; }
+input, select, textarea { font: inherit; }
+input:focus, select:focus, textarea:focus { outline: 2px solid rgba(232,179,74,.7); outline-offset: 2px; }
+
+/* --- Nova Imagem · hero banner limpo --- */
+.hero-banner-bg {
+  position: absolute; inset: 0; overflow: hidden; pointer-events: none;
+  background:
+    linear-gradient(180deg, rgba(232,179,74,.07) 0%, rgba(232,179,74,.02) 42%, rgba(0,0,0,0) 72%),
+    radial-gradient(ellipse 90% 55% at 50% 0%, rgba(232,179,74,.10), transparent 68%),
+    #080706;
+}
+.hero-banner-bg::before {
+  content: ""; position: absolute; inset: 0;
+  background-image: linear-gradient(rgba(255,255,255,.028) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.028) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: linear-gradient(to bottom, black 0%, black 62%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to bottom, black 0%, black 62%, transparent 100%);
+}

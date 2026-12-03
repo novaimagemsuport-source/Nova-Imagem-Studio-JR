@@ -1,9 +1,9 @@
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 
-// Caminho base = nome do repositório no GitHub Pages:
-// https://novaimagemsuport-source.github.io/NOVAIMAGEM/
+// Cloudflare publica no endereço raiz, por isso a base é "/".
+// (O workflow do GitHub Pages define VITE_BASE com o nome do repositório.)
 export default defineConfig({
-  base: "/Nova-Imagem-Studio-JR/",
+  base: process.env.VITE_BASE || "/",
   plugins: [react()],
 });
